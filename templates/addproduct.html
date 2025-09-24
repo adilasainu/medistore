@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div
+    style="background-image: url('https://t3.ftcdn.net/jpg/08/37/18/56/360_F_837185652_iRaOUTjrcjta0xIGD6HhpMWKIHiugANu.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;">
+
+    <div class="container py-5">
+        <h2 class="text-center text-danger mb-4">Add Product Details</h2>
+        <form method="POST" enctype="multipart/form-data" class="bg-light p-4 rounded shadow-sm">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Name:</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control" name="n" placeholder="Enter the product name">
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Image:</label>
+                <div class="col-md-9">
+                    <input type="file" class="form-control" name="i">
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Description:</label>
+                <div class="col-md-9">
+                    <textarea class="form-control" name="d" placeholder="Write category description"></textarea>
+                </div>
+            </div>
+
+            <!-- Stock -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Stock:</label>
+                <div class="col-md-9">
+                    <input type="number" class="form-control" name="s" placeholder="Enter stock">
+                </div>
+            </div>
+
+            <!-- Price -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Price:</label>
+                <div class="col-md-9">
+                    <input type="number" class="form-control" name="p" placeholder="Enter price">
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Category:</label>
+                <div class="col-md-9">
+                    <select name="c" class="form-select">
+                        <option value="">Select category</option>
+                        {% for i in links %}
+                            <option value="{{ i.name }}">{{ i.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row">
+                <div class="col-md-9 offset-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

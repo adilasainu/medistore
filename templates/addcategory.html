@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div
+    style="background-image: url('https://t3.ftcdn.net/jpg/08/37/18/56/360_F_837185652_iRaOUTjrcjta0xIGD6HhpMWKIHiugANu.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;">
+
+    <div class="container py-5">
+        <h2 class="text-center text-danger mb-4">Add Category Details</h2>
+        <form method="POST" enctype="multipart/form-data" class="bg-light p-4 rounded shadow-sm">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Name:</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control" name="n" placeholder="Enter the category name">
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Image:</label>
+                <div class="col-md-9">
+                    <input type="file" class="form-control" name="i">
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="row mb-3">
+                <label class="col-md-3 col-form-label text-end">Description:</label>
+                <div class="col-md-9">
+                    <textarea class="form-control" name="d" placeholder="Write category description"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row">
+                <div class="col-md-9 offset-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
